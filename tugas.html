@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tugas - Operasi Dasar Komputer</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #4CAF50; /* Hijau medium */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.1),
+          rgba(255,255,255,0.1) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      font-family: "Bitter", serif;
+    }
+
+    header {
+      background-color: #1B5E20; /* Hijau gelap */
+      padding: 20px 50px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      animation: slideDown 1s ease-out;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav .cta {
+      background-color: #2E7D32; /* Hijau lebih gelap */
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: bounceIn 1.5s ease-out;
+    }
+
+    section {
+      padding: 40px 50px;
+      margin: 20px 50px;
+      background-color: #fff;
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1, h2, h3 {
+      color: #1B5E20; /* Hijau gelap */
+    }
+
+    section p {
+      margin-top: 15px;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #1B5E20; /* Hijau gelap */
+      color: #fff;
+      animation: slideUp 1s ease-out;
+    }
+
+    /* Hover effects */
+    nav ul li a:hover {
+      color: #81C784; /* Hijau terang */
+    }
+
+    nav .cta:hover {
+      background-color: #1B5E20;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Gaya khusus untuk halaman tugas */
+    .tugas-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tugas-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #2E7D32;
+    }
+
+    .tugas-card {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .tugas-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .tugas-card h3 {
+      color: #1B5E20;
+      margin-bottom: 15px;
+      font-size: 1.4em;
+      display: flex;
+      align-items: center;
+    }
+
+    .tugas-card h3 span {
+      margin-right: 10px;
+      font-size: 1.2em;
+    }
+
+    .tugas-card ul {
+      margin-left: 20px;
+      margin-top: 10px;
+    }
+
+    .tugas-card li {
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 25px;
+    }
+
+    .tugas-card li:before {
+      content: "•";
+      color: #2E7D32;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .task-instructions {
+      background-color: #f1f8e9;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid #4CAF50;
+    }
+
+    .task-item {
+      margin-bottom: 25px;
+      padding-bottom: 25px;
+      border-bottom: 2px solid #e9ecef;
+    }
+
+    .task-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .task-number {
+      display: inline-block;
+      background-color: #2E7D32;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      text-align: center;
+      margin-right: 15px;
+      font-weight: bold;
+      line-height: 30px;
+    }
+
+    .requirements {
+      background-color: #e8f5e8;
+      border-left: 4px solid #4CAF50;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .requirements strong {
+      color: #1B5E20;
+    }
+
+    .submission-info {
+      background-color: #e3f2fd;
+      border-left: 4px solid #2196F3;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .deadline {
+      background-color: #fff3e0;
+      border-left: 4px solid #FF9800;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .navigation-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+    }
+
+    .nav-button {
+      background-color: #2E7D32;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .nav-button:hover {
+      background-color: #1B5E20;
+      transform: scale(1.05);
+    }
+
+    .submit-button {
+      background-color: #2196F3;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 20px;
+      transition: background-color 0.3s, transform 0.3s;
+      text-align: center;
+    }
+
+    .submit-button:hover {
+      background-color: #1976D2;
+      transform: scale(1.05);
+    }
+
+    .grading-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    .grading-table th, .grading-table td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .grading-table th {
+      background-color: #2E7D32;
+      color: white;
+    }
+
+    .grading-table tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+      }
+      
+      nav ul {
+        margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 5px 10px;
+      }
+      
+      section {
+        padding: 20px;
+        margin: 20px 20px;
+      }
+      
+      .navigation-buttons {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav-button {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <header>
+    <nav>
+      <div class="logo">Operasi Dasar Komputer</div>
+      <ul>
+        <li><a href="home.html">Index</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="kuis.html" class="cta">Mulai Kuis</a>
+    </nav>
+  </header>
+
+  <section>
+    <div class="tugas-container">
+      <div class="tugas-header">
+        <h1>Tugas Operasi Dasar Komputer</h1>
+        <p>Uji pemahaman dan keterampilan Anda dalam mengoperasikan komputer dengan menyelesaikan tugas-tugas praktik berikut</p>
+      </div>
+
+      <div class="tugas-card">
+        <h2>Informasi Umum Tugas</h2>
+        
+        <div class="submission-info">
+          <h3><span>📋</span> Petunjuk Pengumpulan</h3>
+          <ul>
+            <li>Simpan semua file tugas dalam satu folder dengan format: <strong>Nama_NIM_TugasODK</strong></li>
+            <li>Kompres folder menjadi file ZIP sebelum mengumpulkan</li>
+            <li>Upload file ZIP ke platform pembelajaran sebelum deadline</li>
+            <li>Pastikan semua screenshot jelas dan terbaca</li>
+          </ul>
+        </div>
+
+        <div class="deadline">
+          <h3><span>⏰</span> Deadline Pengumpulan</h3>
+          <p><strong>Batas akhir pengumpulan:</strong> 30 November 2025, pukul 23:59 WIB</p>
+          <p><strong>Pengumpulan terlambat:</strong> Akan dikenakan pengurangan nilai 10% per hari</p>
+        </div>
+      </div>
+
+      <div class="tugas-card">
+        <h2>Tugas 1: Pengenalan Hardware</h2>
+        
+        <div class="task-item">
+          <h3><span class="task-number">1</span> Identifikasi Komponen Komputer</h3>
+          <p><strong>Deskripsi Tugas:</strong> Ambil foto atau screenshot dari komponen komputer berikut dan berikan penjelasan singkat tentang fungsinya.</p>
+          
+          <div class="requirements">
+            <strong>Yang harus disertakan:</strong>
+            <ul>
+              <li>Foto/Screenshot CPU dan penjelasan fungsinya</li>
+              <li>Foto/Screenshot Monitor dan penjelasan fungsinya</li>
+              <li>Foto/Screenshot Keyboard dan penjelasan fungsinya</li>
+              <li>Foto/Screenshot Mouse dan penjelasan fungsinya</li>
+              <li>Foto 1 komponen internal (RAM/HDD/Motherboard) dan penjelasannya</li>
+            </ul>
+          </div>
+          
+          <p><strong>Format File:</strong> Dokumen Word/PDF dengan gambar dan penjelasan</p>
+        </div>
+
+        <div class="task-item">
+          <h3><span class="task-number">2</span> Diagram Sistem Komputer</h3>
+          <p><strong>Deskripsi Tugas:</strong> Buat diagram yang menunjukkan hubungan antara komponen-komponen utama komputer dan bagaimana data mengalir di antara mereka.</p>
+          
+          <div class="requirements">
+            <strong>Elemen yang harus ada:</strong>
+            <ul>
+              <li>Input Devices → CPU → Output Devices</li>
+              <li>Alur data dari Storage ke RAM ke CPU</li>
+              <li>Peran Motherboard sebagai penghubung</li>
+              <li>Gunakan shapes dan arrows yang jelas</li>
+            </ul>
+          </div>
+          
+          <p><strong>Tools yang bisa digunakan:</strong> Microsoft Word, PowerPoint, atau aplikasi diagram online</p>
+        </div>
+      </div>
+
+      <div class="tugas-card">
+        <h2>Tugas 2: Operasi Sistem dan File Management</h2>
+        
+        <div class="task-item">
+          <h3><span class="task-number">1</span> Manajemen File dan Folder</h3>
+          <p><strong>Deskripsi Tugas:</strong> Buat struktur folder yang terorganisir untuk keperluan studi dan dokumentasikan prosesnya.</p>
+          
+          <div class="task-instructions">
+            <strong>Langkah-langkah:</strong>
+            <ol>
+              <li>Buat folder utama dengan nama "Organisasi_Data_[Nama Anda]"</li>
+              <li>Dalam folder utama, buat subfolder: "Studi", "Kerja", "Personal", "Backup"</li>
+              <li>Dalam folder "Studi", buat subfolder untuk setiap mata kuliah</li>
+              <li>Dalam setiap folder mata kuliah, buat subfolder: "Materi", "Tugas", "Referensi"</li>
+              <li>Buat minimal 5 file dokumen dummy di folder yang sesuai</li>
+              <li>Ambil screenshot struktur folder akhir</li>
+            </ol>
+          </div>
+          
+          <p><strong>Output yang diharapkan:</strong> Screenshot struktur folder dan penjelasan singkat tentang organisasi yang dibuat</p>
+        </div>
+
+        <div class="task-item">
+          <h3><span class="task-number">2</span> Shortcut dan Efisiensi</h3>
+          <p><strong>Deskripsi Tugas:</strong> Demonstrasikan penggunaan keyboard shortcut dalam melakukan tugas-tugas umum.</p>
+          
+          <div class="requirements">
+            <strong>Shortcut yang harus didemonstrasikan (screenshot setiap step):</strong>
+            <ul>
+              <li>Ctrl+C, Ctrl+V, Ctrl+X untuk copy, paste, cut</li>
+              <li>Ctrl+Z untuk undo</li>
+              <li>Alt+Tab untuk switch antara aplikasi</li>
+              <li>Windows+D untuk show desktop</li>
+              <li>Ctrl+F untuk find dalam dokumen</li>
+            </ul>
+          </div>
+          
+          <p><strong>Format:</strong> Dokumentasi berupa screenshot berurutan dengan penjelasan</p>
+        </div>
+      </div>
+
+      <div class="tugas-card">
+        <h2>Tugas 3: Aplikasi Perkantoran Dasar</h2>
+        
+        <div class="task-item">
+          <h3><span class="task-number">1</span> Dokumen Pengolah Kata</h3>
+          <p><strong>Deskripsi Tugas:</strong> Buat dokumen profesional menggunakan Microsoft Word atau aplikasi pengolah kata lainnya.</p>
+          
+          <div class="requirements">
+            <strong>Elemen yang harus ada dalam dokumen:</strong>
+            <ul>
+              <li>Cover page dengan judul dan identitas</li>
+              <li>Daftar isi otomatis</li>
+              <li>Minimal 3 halaman konten tentang "Pentingnya Literasi Digital"</li>
+              <li>Penggunaan heading styles (Heading 1, Heading 2)</li>
+              <li>Tabel dengan data</li>
+              <li>Gambar atau diagram</li>
+              <li>Daftar pustaka</li>
+              <li>Header dan footer dengan nomor halaman</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="task-item">
+          <h3><span class="task-number">2</span> Spreadsheet Sederhana</h3>
+          <p><strong>Deskripsi Tugas:</strong> Buat spreadsheet untuk mengelola keuangan pribadi bulanan.</p>
+          
+          <div class="task-instructions">
+            <strong>Yang harus disertakan:</strong>
+            <ol>
+              <li>Tabel pemasukan dan pengeluaran</li>
+              <li>Rumus SUM untuk total pemasukan dan pengeluaran</li>
+              <li>Rumus untuk menghitung selisih (pemasukan - pengeluaran)</li>
+              <li>Chart/grafik untuk visualisasi data</li>
+              <li>Formatting conditional untuk nilai negatif</li>
+              <li>Filter data</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="tugas-card">
+        <h2>Tugas 4: Internet dan Keamanan</h2>
+        
+        <div class="task-item">
+          <h3><span class="task-number">1</span> Penelitian Online</h3>
+          <p><strong>Deskripsi Tugas:</strong> Lakukan penelitian tentang perkembangan teknologi komputer terbaru.</p>
+          
+          <div class="requirements">
+            <strong>Langkah penelitian:</strong>
+            <ul>
+              <li>Pilih 3 topik teknologi terkini (AI, Cloud Computing, IoT, dll.)</li>
+              <li>Gunakan teknik pencarian efektif dengan operator Boolean</li>
+              <li>Kumpulkan 2 sumber terpercaya untuk setiap topik</li>
+              <li>Buat rangkuman singkat untuk setiap topik</li>
+              <li>Dokumentasikan kata kunci yang digunakan</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="task-item">
+          <h3><span class="task-number">2</span> Keamanan Digital</h3>
+          <p><strong>Deskripsi Tugas:</strong> Analisis praktik keamanan komputer pribadi Anda.</p>
+          
+          <div class="task-instructions">
+            <strong>Yang harus dilakukan:</strong>
+            <ol>
+              <li>Periksa pengaturan keamanan komputer Anda</li>
+              <li>Analisis strength password yang digunakan</li>
+              <li>Identifikasi potensi kerentanan keamanan</li>
+              <li>Buat rencana peningkatan keamanan</li>
+              <li>Demonstrasikan cara update antivirus/software</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="tugas-card">
+        <h2>Kriteria Penilaian</h2>
+        
+        <table class="grading-table">
+          <thead>
+            <tr>
+              <th>Aspek Penilaian</th>
+              <th>Bobot</th>
+              <th>Kriteria</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Kelengkapan Tugas</td>
+              <td>30%</td>
+              <td>Semua elemen tugas diselesaikan sesuai instruksi</td>
+            </tr>
+            <tr>
+              <td>Ketepatan dan Kualitas</td>
+              <td>25%</td>
+              <td>Hasil kerja akurat, rapi, dan berkualitas</td>
+            </tr>
+            <tr>
+              <td>Kreativitas dan Inovasi</td>
+              <td>20%</td>
+              <td>Adanya nilai tambah dan pendekatan kreatif</td>
+            </tr>
+            <tr>
+              <td>Dokumentasi</td>
+              <td>15%</td>
+              <td>Screenshot dan dokumentasi jelas dan informatif</td>
+            </tr>
+            <tr>
+              <td>Ketepatan Waktu</td>
+              <td>10%</td>
+              <td>Tugas dikumpulkan sebelum deadline</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tugas-card" style="text-align: center;">
+        <h2>Pengumpulan Tugas</h2>
+        <p>Setelah menyelesaikan semua tugas, kompres semua file menjadi satu folder ZIP dan upload melalui link berikut:</p>
+        <a href="#" class="submit-button">📤 Upload Tugas di Sini</a>
+        <p style="margin-top: 15px; font-size: 0.9em; color: #666;">Pastikan semua file sudah sesuai requirement sebelum diupload</p>
+      </div>
+
+      <div class="navigation-buttons">
+        <a href="materi.html" class="nav-button">← Sebelumnya: Materi</a>
+        <a href="kuis.html" class="nav-button">Selanjutnya: Kuis →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Faldo Tasilima</p>
+  </footer>
+</body>
+</html>

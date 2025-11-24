@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuis - Operasi Dasar Komputer</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #4CAF50; /* Hijau medium */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.1),
+          rgba(255,255,255,0.1) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      font-family: "Bitter", serif;
+    }
+
+    header {
+      background-color: #1B5E20; /* Hijau gelap */
+      padding: 20px 50px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      animation: slideDown 1s ease-out;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav .cta {
+      background-color: #2E7D32; /* Hijau lebih gelap */
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: bounceIn 1.5s ease-out;
+    }
+
+    section {
+      padding: 40px 50px;
+      margin: 20px 50px;
+      background-color: #fff;
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1, h2, h3 {
+      color: #1B5E20; /* Hijau gelap */
+    }
+
+    section p {
+      margin-top: 15px;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #1B5E20; /* Hijau gelap */
+      color: #fff;
+      animation: slideUp 1s ease-out;
+    }
+
+    /* Hover effects */
+    nav ul li a:hover {
+      color: #81C784; /* Hijau terang */
+    }
+
+    nav .cta:hover {
+      background-color: #1B5E20;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Gaya khusus untuk halaman kuis */
+    .kuis-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .kuis-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #2E7D32;
+    }
+
+    .quiz-info {
+      background-color: #f1f8e9;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid #4CAF50;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+    }
+
+    .info-item span {
+      margin-right: 10px;
+      font-size: 1.2em;
+    }
+
+    .question-card {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .question-number {
+      display: inline-block;
+      background-color: #2E7D32;
+      color: white;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 35px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .options-container {
+      margin: 20px 0;
+    }
+
+    .option {
+      background-color: white;
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .option:hover {
+      border-color: #4CAF50;
+      background-color: #f1f8e9;
+    }
+
+    .option.selected {
+      border-color: #2E7D32;
+      background-color: #e8f5e8;
+    }
+
+    .option input {
+      margin-right: 10px;
+    }
+
+    .navigation-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+    }
+
+    .nav-button {
+      background-color: #2E7D32;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s, transform 0.3s;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-button:hover {
+      background-color: #1B5E20;
+      transform: scale(1.05);
+    }
+
+    .nav-button:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .submit-button {
+      background-color: #2196F3;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 20px;
+      transition: background-color 0.3s, transform 0.3s;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1.1em;
+    }
+
+    .submit-button:hover {
+      background-color: #1976D2;
+      transform: scale(1.05);
+    }
+
+    .progress-container {
+      margin: 30px 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background-color: #e9ecef;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      background-color: #2E7D32;
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #1B5E20;
+    }
+
+    .result-container {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: conic-gradient(#2E7D32 0% var(--percentage), #e9ecef var(--percentage) 100%);
+      margin: 0 auto 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .score-inner {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2em;
+      font-weight: bold;
+      color: #1B5E20;
+    }
+
+    .feedback {
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 8px;
+      background-color: #f1f8e9;
+    }
+
+    .correct-answer {
+      color: #2E7D32;
+      font-weight: bold;
+    }
+
+    .wrong-answer {
+      color: #f44336;
+      font-weight: bold;
+    }
+
+    .timer {
+      background-color: #fff3e0;
+      border-left: 4px solid #FF9800;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 0 8px 8px 0;
+      text-align: center;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+      }
+      
+      nav ul {
+        margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 5px 10px;
+      }
+      
+      section {
+        padding: 20px;
+        margin: 20px 20px;
+      }
+      
+      .navigation-buttons {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav-button {
+        text-align: center;
+      }
+      
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Hidden class untuk menyembunyikan elemen */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <header>
+    <nav>
+      <div class="logo">Operasi Dasar Komputer</div>
+      <ul>
+        <li><a href="home.html">Index</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="kesimpulan.html" class="cta">Lihat Kesimpulan</a>
+    </nav>
+  </header>
+
+  <section>
+    <div class="kuis-container">
+      <!-- Halaman Pengantar Kuis -->
+      <div id="quiz-intro">
+        <div class="kuis-header">
+          <h1>Kuis Operasi Dasar Komputer</h1>
+          <p>Uji pemahaman Anda tentang konsep dasar operasi komputer dengan kuis interaktif ini</p>
+        </div>
+
+        <div class="quiz-info">
+          <h3><span>📝</span> Informasi Kuis</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <span>❓</span>
+              <div>
+                <strong>Jumlah Soal</strong>
+                <p>15 Pertanyaan</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span>⏱️</span>
+              <div>
+                <strong>Waktu</strong>
+                <p>30 Menit</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span>🎯</span>
+              <div>
+                <strong>Nilai Minimal</strong>
+                <p>70% untuk Lulus</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span>📊</span>
+              <div>
+                <strong>Tipe Soal</strong>
+                <p>Pilihan Ganda</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <h3>Petunjuk Pengerjaan:</h3>
+          <ul>
+            <li>Baca setiap pertanyaan dengan seksama sebelum memilih jawaban</li>
+            <li>Anda memiliki waktu 30 menit untuk menyelesaikan seluruh kuis</li>
+            <li>Setiap pertanyaan hanya memiliki satu jawaban yang benar</li>
+            <li>Anda tidak dapat kembali ke pertanyaan sebelumnya setelah melanjutkan</li>
+            <li>Nilai akan ditampilkan setelah menyelesaikan semua pertanyaan</li>
+            <li>Gunakan waktu dengan bijak dan periksa kembali jawaban sebelum submit</li>
+          </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+          <button id="start-quiz" class="submit-button">Mulai Kuis Sekarang</button>
+        </div>
+      </div>
+
+      <!-- Halaman Kuis Aktif -->
+      <div id="quiz-active" class="hidden">
+        <div class="kuis-header">
+          <h1>Kuis Operasi Dasar Komputer</h1>
+          <div class="timer" id="timer">
+            ⏱️ Waktu Tersisa: <span id="time">30:00</span>
+          </div>
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress" id="progress" style="width: 0%"></div>
+          </div>
+          <div class="progress-text" id="progress-text">Soal 1 dari 15</div>
+        </div>
+
+        <div id="question-container">
+          <!-- Pertanyaan akan dimuat di sini oleh JavaScript -->
+        </div>
+
+        <div class="navigation-buttons">
+          <button id="prev-btn" class="nav-button" disabled>← Sebelumnya</button>
+          <button id="next-btn" class="nav-button">Selanjutnya →</button>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <button id="submit-quiz" class="submit-button hidden">Selesaikan Kuis</button>
+        </div>
+      </div>
+
+      <!-- Halaman Hasil Kuis -->
+      <div id="quiz-results" class="hidden">
+        <div class="result-container">
+          <h1>Hasil Kuis Operasi Dasar Komputer</h1>
+          
+          <div class="score-circle" id="score-circle">
+            <div class="score-inner" id="score-text">0%</div>
+          </div>
+
+          <h2 id="result-title">Memproses Hasil...</h2>
+          <p id="result-message"></p>
+
+          <div class="feedback" id="feedback">
+            <!-- Feedback akan dimuat di sini -->
+          </div>
+
+          <div class="navigation-buttons">
+            <a href="kuis.html" class="nav-button">⬅️ Ulangi Kuis</a>
+            <a href="kesimpulan.html" class="nav-button">Lihat Kesimpulan →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Faldo Tasilima</p>
+  </footer>
+
+  <script>
+    // Data pertanyaan kuis
+    const quizQuestions = [
+      {
+        question: "Apa fungsi utama dari CPU dalam sebuah komputer?",
+        options: [
+          "Menyimpan data secara permanen",
+          "Memproses instruksi dan melakukan perhitungan",
+          "Menampilkan output visual",
+          "Menghubungkan semua komponen komputer"
+        ],
+        correct: 1,
+        explanation: "CPU (Central Processing Unit) berfungsi sebagai otak komputer yang memproses semua instruksi dan melakukan perhitungan."
+      },
+      {
+        question: "Manakah yang termasuk perangkat input?",
+        options: [
+          "Monitor",
+          "Printer",
+          "Keyboard",
+          "Speaker"
+        ],
+        correct: 2,
+        explanation: "Keyboard adalah perangkat input karena digunakan untuk memasukkan data ke dalam komputer."
+      },
+      {
+        question: "Apa yang dimaksud dengan RAM?",
+        options: [
+          "Penyimpanan data permanen",
+          "Memori yang hanya dapat dibaca",
+          "Memori penyimpanan sementara",
+          "Processor utama komputer"
+        ],
+        correct: 2,
+        explanation: "RAM (Random Access Memory) adalah memori volatile yang menyimpan data sementara saat komputer sedang berjalan."
+      },
+      {
+        question: "Shortcut keyboard manakah yang digunakan untuk menyalin teks?",
+        options: [
+          "Ctrl+X",
+          "Ctrl+C",
+          "Ctrl+V",
+          "Ctrl+Z"
+        ],
+        correct: 1,
+        explanation: "Ctrl+C adalah shortcut untuk menyalin (copy) teks atau objek yang dipilih."
+      },
+      {
+        question: "Apa fungsi dari sistem operasi?",
+        options: [
+          "Hanya untuk menampilkan antarmuka grafis",
+          "Mengelola sumber daya hardware dan software",
+          "Hanya untuk menjalankan aplikasi game",
+          "Mengatur koneksi internet saja"
+        ],
+        correct: 1,
+        explanation: "Sistem operasi mengelola semua sumber daya komputer termasuk hardware, software, memori, dan proses."
+      },
+      {
+        question: "Manakah yang BUKAN termasuk jenis storage?",
+        options: [
+          "SSD",
+          "HDD",
+          "RAM",
+          "Flash Drive"
+        ],
+        correct: 2,
+        explanation: "RAM adalah memori sementara, bukan storage permanen seperti SSD, HDD, atau Flash Drive."
+      },
+      {
+        question: "Apa yang harus dilakukan pertama kali ketika komputer tidak bisa menyala?",
+        options: [
+          "Langsung membawa ke tukang servis",
+          "Memformat harddisk",
+          "Memasang ulang sistem operasi",
+          "Memeriksa kabel power dan sumber listrik"
+        ],
+        correct: 3,
+        explanation: "Langkah troubleshooting pertama adalah memeriksa koneksi power dan sumber listrik sebelum melakukan tindakan lain."
+      },
+      {
+        question: "Apa fungsi dari motherboard?",
+        options: [
+          "Hanya untuk memasang processor",
+          "Menghubungkan semua komponen komputer",
+          "Menyimpan data permanen",
+          "Menampilkan output visual"
+        ],
+        correct: 1,
+        explanation: "Motherboard berfungsi sebagai papan sirkuit utama yang menghubungkan semua komponen komputer."
+      },
+      {
+        question: "Manakah yang termasuk browser web?",
+        options: [
+          "Microsoft Word",
+          "Google Chrome",
+          "Windows Explorer",
+          "Adobe Photoshop"
+        ],
+        correct: 1,
+        explanation: "Google Chrome adalah browser web yang digunakan untuk menjelajahi internet."
+      },
+      {
+        question: "Apa yang dimaksud dengan defragmentasi?",
+        options: [
+          "Menghapus file temporary",
+          "Mengoptimalkan penyimpanan pada HDD",
+          "Memperbaiki monitor",
+          "Mengupdate driver"
+        ],
+        correct: 1,
+        explanation: "Defragmentasi adalah proses mengatur ulang file pada HDD untuk meningkatkan kecepatan akses data."
+      },
+      {
+        question: "Shortcut Windows + D digunakan untuk?",
+        options: [
+          "Membuka Device Manager",
+          "Menampilkan desktop",
+          "Membuka Disk Cleanup",
+          "Mengaktifkan Dark Mode"
+        ],
+        correct: 1,
+        explanation: "Windows + D adalah shortcut untuk menampilkan desktop dengan meminimalkan semua jendela yang terbuka."
+      },
+      {
+        question: "Apa yang dimaksud dengan phishing?",
+        options: [
+          "Jenis virus komputer",
+          "Teknik peretasan hardware",
+          "Penipuan online untuk mencuri informasi sensitif",
+          "Cara memperbaiki komputer"
+        ],
+        correct: 2,
+        explanation: "Phishing adalah teknik penipuan online yang mencoba mencuri informasi sensitif seperti password dan kartu kredit."
+      },
+      {
+        question: "Manakah yang BUKAN komponen internal komputer?",
+        options: [
+          "RAM",
+          "CPU",
+          "Monitor",
+          "Motherboard"
+        ],
+        correct: 2,
+        explanation: "Monitor adalah perangkat output eksternal, bukan komponen internal komputer."
+      },
+      {
+        question: "Apa fungsi dari firewall?",
+        options: [
+          "Mempercepat koneksi internet",
+          "Melindungi komputer dari ancaman jaringan",
+          "Mendinginkan processor",
+          "Menghemat daya listrik"
+        ],
+        correct: 1,
+        explanation: "Firewall berfungsi melindungi komputer dari ancaman jaringan dengan memfilter lalu lintas data."
+      },
+      {
+        question: "Berapa ukuran minimum password yang disarankan untuk keamanan?",
+        options: [
+          "4 karakter",
+          "6 karakter",
+          "8 karakter",
+          "12 karakter"
+        ],
+        correct: 2,
+        explanation: "Password minimal 8 karakter dengan kombinasi huruf, angka, dan simbol disarankan untuk keamanan yang baik."
+      }
+    ];
+
+    // Variabel state kuis
+    let currentQuestion = 0;
+    let userAnswers = new Array(quizQuestions.length).fill(null);
+    let timeLeft = 30 * 60; // 30 menit dalam detik
+    let timerInterval;
+
+    // Elemen DOM
+    const quizIntro = document.getElementById('quiz-intro');
+    const quizActive = document.getElementById('quiz-active');
+    const quizResults = document.getElementById('quiz-results');
+    const startQuizBtn = document.getElementById('start-quiz');
+    const questionContainer = document.getElementById('question-container');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitQuizBtn = document.getElementById('submit-quiz');
+    const progressBar = document.getElementById('progress');
+    const progressText = document.getElementById('progress-text');
+    const timerDisplay = document.getElementById('time');
+
+    // Event Listeners
+    startQuizBtn.addEventListener('click', startQuiz);
+    prevBtn.addEventListener('click', showPreviousQuestion);
+    nextBtn.addEventListener('click', showNextQuestion);
+    submitQuizBtn.addEventListener('click', showResults);
+
+    // Fungsi untuk memulai kuis
+    function startQuiz() {
+      quizIntro.classList.add('hidden');
+      quizActive.classList.remove('hidden');
+      
+      startTimer();
+      showQuestion(currentQuestion);
+      updateProgress();
+    }
+
+    // Fungsi timer
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          showResults();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    // Fungsi untuk menampilkan pertanyaan
+    function showQuestion(index) {
+      const question = quizQuestions[index];
+      
+      questionContainer.innerHTML = `
+        <div class="question-card">
+          <div class="question-number">${index + 1}</div>
+          <h3>${question.question}</h3>
+          <div class="options-container">
+            ${question.options.map((option, i) => `
+              <div class="option ${userAnswers[index] === i ? 'selected' : ''}" onclick="selectAnswer(${i})">
+                <input type="radio" name="answer" ${userAnswers[index] === i ? 'checked' : ''}>
+                ${option}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      
+      updateNavigationButtons();
+    }
+
+    // Fungsi untuk memilih jawaban
+    window.selectAnswer = function(optionIndex) {
+      userAnswers[currentQuestion] = optionIndex;
+      showQuestion(currentQuestion);
+    };
+
+    // Fungsi navigasi pertanyaan
+    function showPreviousQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion(currentQuestion);
+        updateProgress();
+      }
+    }
+
+    function showNextQuestion() {
+      if (currentQuestion < quizQuestions.length - 1) {
+        currentQuestion++;
+        showQuestion(currentQuestion);
+        updateProgress();
+      }
+    }
+
+    function updateNavigationButtons() {
+      prevBtn.disabled = currentQuestion === 0;
+      nextBtn.disabled = currentQuestion === quizQuestions.length - 1;
+      
+      if (currentQuestion === quizQuestions.length - 1) {
+        submitQuizBtn.classList.remove('hidden');
+      } else {
+        submitQuizBtn.classList.add('hidden');
+      }
+    }
+
+    function updateProgress() {
+      const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
+      progressBar.style.width = `${progress}%`;
+      progressText.textContent = `Soal ${currentQuestion + 1} dari ${quizQuestions.length}`;
+    }
+
+    // Fungsi untuk menampilkan hasil
+    function showResults() {
+      clearInterval(timerInterval);
+      
+      quizActive.classList.add('hidden');
+      quizResults.classList.remove('hidden');
+      
+      calculateResults();
+    }
+
+    function calculateResults() {
+      let correctCount = 0;
+      
+      // Hitung jawaban benar
+      quizQuestions.forEach((question, index) => {
+        if (userAnswers[index] === question.correct) {
+          correctCount++;
+        }
+      });
+      
+      const score = Math.round((correctCount / quizQuestions.length) * 100);
+      const percentage = (correctCount / quizQuestions.length) * 100;
+      
+      // Update tampilan hasil
+      document.getElementById('score-text').textContent = `${score}%`;
+      document.getElementById('score-circle').style.setProperty('--percentage', `${percentage}%`);
+      
+      // Tentukan pesan hasil
+      let resultTitle, resultMessage;
+      
+      if (score >= 90) {
+        resultTitle = "Luar Biasa! 🎉";
+        resultMessage = "Anda menguasai materi Operasi Dasar Komputer dengan sangat baik!";
+      } else if (score >= 70) {
+        resultTitle = "Selamat! 👍";
+        resultMessage = "Anda berhasil memahami materi Operasi Dasar Komputer dengan baik.";
+      } else {
+        resultTitle = "Perlu Belajar Lagi 📚";
+        resultMessage = "Disarankan untuk mempelajari kembali materi sebelum mencoba lagi.";
+      }
+      
+      document.getElementById('result-title').textContent = resultTitle;
+      document.getElementById('result-message').textContent = resultMessage;
+      
+      // Tampilkan feedback detail
+      const feedbackContainer = document.getElementById('feedback');
+      feedbackContainer.innerHTML = `
+        <h3>Detail Hasil:</h3>
+        <p>Jawaban Benar: <span class="correct-answer">${correctCount} dari ${quizQuestions.length}</span></p>
+        <p>Skor: <strong>${score}%</strong></p>
+        <p>Status: <strong>${score >= 70 ? 'LULUS' : 'TIDAK LULUS'}</strong></p>
+      `;
+    }
+  </script>
+</body>
+</html>

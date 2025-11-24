@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tujuan - Operasi Dasar Komputer</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #4CAF50; /* Hijau medium */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.1),
+          rgba(255,255,255,0.1) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      font-family: "Bitter", serif;
+    }
+
+    header {
+      background-color: #1B5E20; /* Hijau gelap */
+      padding: 20px 50px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      animation: slideDown 1s ease-out;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav .cta {
+      background-color: #2E7D32; /* Hijau lebih gelap */
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: bounceIn 1.5s ease-out;
+    }
+
+    section {
+      padding: 40px 50px;
+      margin: 20px 50px;
+      background-color: #fff;
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1, h2 {
+      color: #1B5E20; /* Hijau gelap */
+    }
+
+    section p {
+      margin-top: 15px;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #1B5E20; /* Hijau gelap */
+      color: #fff;
+      animation: slideUp 1s ease-out;
+    }
+
+    /* Hover effects */
+    nav ul li a:hover {
+      color: #81C784; /* Hijau terang */
+    }
+
+    nav .cta:hover {
+      background-color: #1B5E20;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Gaya khusus untuk halaman tujuan */
+    .tujuan-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tujuan-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #2E7D32;
+    }
+
+    .tujuan-card {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .tujuan-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .tujuan-card h3 {
+      color: #1B5E20;
+      margin-bottom: 15px;
+      font-size: 1.4em;
+    }
+
+    .tujuan-card ul {
+      margin-left: 20px;
+      margin-top: 10px;
+    }
+
+    .tujuan-card li {
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 25px;
+    }
+
+    .tujuan-card li:before {
+      content: "✓";
+      color: #2E7D32;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .learning-outcomes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .outcome-card {
+      background: linear-gradient(135deg, #2E7D32, #4CAF50);
+      color: white;
+      padding: 25px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .outcome-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .outcome-card h4 {
+      font-size: 1.2em;
+      margin-bottom: 15px;
+    }
+
+    .outcome-card p {
+      font-size: 0.95em;
+      line-height: 1.5;
+    }
+
+    .icon {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+    }
+
+    .competency-levels {
+      display: flex;
+      justify-content: space-between;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .level {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      padding: 20px;
+      margin: 10px;
+      background-color: #e9ecef;
+      border-radius: 8px;
+      border-left: 4px solid #2E7D32;
+    }
+
+    .level h4 {
+      color: #1B5E20;
+      margin-bottom: 10px;
+    }
+
+    .navigation-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+    }
+
+    .nav-button {
+      background-color: #2E7D32;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .nav-button:hover {
+      background-color: #1B5E20;
+      transform: scale(1.05);
+    }
+
+    .motivational-quote {
+      text-align: center;
+      font-style: italic;
+      margin: 30px 0;
+      padding: 20px;
+      background-color: #e9ecef;
+      border-radius: 8px;
+      border-left: 4px solid #2E7D32;
+    }
+
+    .skill-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .skill-category {
+      background-color: #f1f8e9;
+      padding: 20px;
+      border-radius: 8px;
+      border-top: 4px solid #4CAF50;
+    }
+
+    .skill-category h4 {
+      color: #1B5E20;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+
+    .skill-category h4 span {
+      margin-right: 10px;
+      font-size: 1.2em;
+    }
+
+    @media (max-width: 768px) {
+      .competency-levels {
+        flex-direction: column;
+      }
+      
+      .learning-outcomes {
+        grid-template-columns: 1fr;
+      }
+      
+      .skill-categories {
+        grid-template-columns: 1fr;
+      }
+      
+      nav {
+        flex-direction: column;
+      }
+      
+      nav ul {
+        margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 5px 10px;
+      }
+      
+      section {
+        padding: 20px;
+        margin: 20px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <header>
+    <nav>
+      <div class="logo">Operasi Dasar Komputer</div>
+      <ul>
+        <li><a href="home.html">Index</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="materi.html" class="cta">Pelajari Materi</a>
+    </nav>
+  </header>
+
+  <section>
+    <div class="tujuan-container">
+      <div class="tujuan-header">
+        <h1>Tujuan Pembelajaran Operasi Dasar Komputer</h1>
+        <p>Memahami tujuan dan kompetensi yang akan dicapai setelah mempelajari operasi dasar komputer</p>
+      </div>
+
+      <div class="motivational-quote">
+        <p>"Menguasai operasi dasar komputer adalah langkah pertama menuju literasi digital yang efektif di era teknologi modern."</p>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Tujuan Umum Pembelajaran</h2>
+        <p>Setelah menyelesaikan pembelajaran ini, peserta didik diharapkan mampu memahami prinsip-prinsip dasar operasi komputer, mengoperasikan komputer dengan efisien, dan memecahkan masalah komputer sederhana secara mandiri.</p>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Tujuan Khusus Pembelajaran</h2>
+        <p>Setelah mempelajari materi operasi dasar komputer, peserta didik mampu:</p>
+        <ul>
+          <li>Memahami komponen-komponen dasar komputer dan fungsinya</li>
+          <li>Mengoperasikan sistem operasi dengan lancar</li>
+          <li>Mengelola file dan folder secara efektif</li>
+          <li>Melakukan instalasi dan uninstalasi program aplikasi</li>
+          <li>Menggunakan aplikasi perkantoran dasar (pengolah kata, spreadsheet, presentasi)</li>
+          <li>Melakukan koneksi jaringan dasar dan browsing internet</li>
+          <li>Melakukan perawatan dasar komputer</li>
+          <li>Mengaplikasikan keamanan dasar dalam penggunaan komputer</li>
+        </ul>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Kompetensi yang Akan Dicapai</h2>
+        <div class="competency-levels">
+          <div class="level">
+            <h4>Pengetahuan (Knowledge)</h4>
+            <p>Memahami teori dan komponen dasar sistem komputer serta fungsinya</p>
+          </div>
+          <div class="level">
+            <h4>Keterampilan (Skills)</h4>
+            <p>Mampu mengoperasikan komputer dan aplikasi dasar dengan benar</p>
+          </div>
+          <div class="level">
+            <h4>Aplikasi (Application)</h4>
+            <p>Mampu menerapkan pengetahuan untuk menyelesaikan tugas komputer sehari-hari</p>
+          </div>
+          <div class="level">
+            <h4>Pemecahan Masalah (Problem Solving)</h4>
+            <p>Mampu mengidentifikasi dan memecahkan masalah komputer sederhana</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Keterampilan yang Akan Dikuasai</h2>
+        <div class="skill-categories">
+          <div class="skill-category">
+            <h4><span>💻</span> Hardware</h4>
+            <p>Memahami komponen fisik komputer dan fungsinya</p>
+          </div>
+          <div class="skill-category">
+            <h4><span>⚙️</span> Software</h4>
+            <p>Mengoperasikan sistem operasi dan aplikasi dasar</p>
+          </div>
+          <div class="skill-category">
+            <h4><span>📁</span> File Management</h4>
+            <p>Mengelola dan mengorganisir file secara efektif</p>
+          </div>
+          <div class="skill-category">
+            <h4><span>🌐</span> Internet & Jaringan</h4>
+            <p>Melakukan koneksi jaringan dan browsing internet</p>
+          </div>
+          <div class="skill-category">
+            <h4><span>🔒</span> Keamanan</h4>
+            <p>Menerapkan praktik keamanan komputer dasar</p>
+          </div>
+          <div class="skill-category">
+            <h4><span>🛠️</span> Pemeliharaan</h4>
+            <p>Melakukan perawatan dan troubleshooting dasar</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Hasil Pembelajaran (Learning Outcomes)</h2>
+        <div class="learning-outcomes">
+          <div class="outcome-card">
+            <div class="icon">🔧</div>
+            <h4>Operasional Hardware</h4>
+            <p>Mampu mengidentifikasi komponen komputer dan melakukan setup dasar perangkat keras</p>
+          </div>
+          <div class="outcome-card">
+            <div class="icon">📊</div>
+            <h4>Penguasaan Software</h4>
+            <p>Mampu mengoperasikan sistem operasi dan aplikasi produktivitas dasar</p>
+          </div>
+          <div class="outcome-card">
+            <div class="icon">🗂️</div>
+            <h4>Manajemen Data</h4>
+            <p>Mampu mengelola file, folder, dan penyimpanan data secara terorganisir</p>
+          </div>
+          <div class="outcome-card">
+            <div class="icon">🔍</div>
+            <h4>Pemecahan Masalah</h4>
+            <p>Mampu mengidentifikasi dan menyelesaikan masalah komputer umum</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Penerapan dalam Kehidupan Sehari-hari</h2>
+        <p>Pemahaman operasi dasar komputer akan membantu dalam:</p>
+        <ul>
+          <li>Meningkatkan produktivitas kerja dan studi</li>
+          <li>Komunikasi digital yang efektif melalui email dan aplikasi pesan</li>
+          <li>Pencarian informasi dan penelitian online</li>
+          <li>Pembuatan dokumen profesional dan presentasi</li>
+          <li>Pengelolaan keuangan pribadi dengan spreadsheet</li>
+          <li>Keamanan data pribadi dan privasi digital</li>
+          <li>Pembelajaran mandiri melalui sumber daya online</li>
+        </ul>
+      </div>
+
+      <div class="tujuan-card">
+        <h2>Indikator Keberhasilan</h2>
+        <p>Peserta didik dinyatakan berhasil mencapai tujuan pembelajaran jika mampu:</p>
+        <ul>
+          <li>Menjelaskan fungsi minimal 5 komponen utama komputer</li>
+          <li>Mengoperasikan sistem operasi untuk menyelesaikan tugas dasar</li>
+          <li>Membuat, mengelola, dan mengorganisir file dan folder</li>
+          <li>Menggunakan aplikasi pengolah kata untuk membuat dokumen sederhana</li>
+          <li>Melakukan browsing internet dan pencarian informasi efektif</li>
+          <li>Mengidentifikasi dan memecahkan masalah komputer umum</li>
+          <li>Menyelesaikan tugas praktikum dengan nilai minimal 75%</li>
+        </ul>
+      </div>
+
+      <div class="navigation-buttons">
+        <a href="home.html" class="nav-button">← Sebelumnya: Home</a>
+        <a href="materi.html" class="nav-button">Selanjutnya: Materi →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Faldo Tasilima</p>
+  </footer>
+</body>
+</html>

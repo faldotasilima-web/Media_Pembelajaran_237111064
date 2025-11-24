@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Materi - Operasi Dasar Komputer</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #4CAF50; /* Hijau medium */
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,0.1),
+          rgba(255,255,255,0.1) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      font-family: "Bitter", serif;
+    }
+
+    header {
+      background-color: #1B5E20; /* Hijau gelap */
+      padding: 20px 50px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      animation: slideDown 1s ease-out;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav .cta {
+      background-color: #2E7D32; /* Hijau lebih gelap */
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: bounceIn 1.5s ease-out;
+    }
+
+    section {
+      padding: 40px 50px;
+      margin: 20px 50px;
+      background-color: #fff;
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1, h2, h3 {
+      color: #1B5E20; /* Hijau gelap */
+    }
+
+    section p {
+      margin-top: 15px;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #1B5E20; /* Hijau gelap */
+      color: #fff;
+      animation: slideUp 1s ease-out;
+    }
+
+    /* Hover effects */
+    nav ul li a:hover {
+      color: #81C784; /* Hijau terang */
+    }
+
+    nav .cta:hover {
+      background-color: #1B5E20;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Gaya khusus untuk halaman materi */
+    .materi-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .materi-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #2E7D32;
+    }
+
+    .materi-card {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .materi-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .materi-card h3 {
+      color: #1B5E20;
+      margin-bottom: 15px;
+      font-size: 1.4em;
+      display: flex;
+      align-items: center;
+    }
+
+    .materi-card h3 span {
+      margin-right: 10px;
+      font-size: 1.2em;
+    }
+
+    .materi-card ul {
+      margin-left: 20px;
+      margin-top: 10px;
+    }
+
+    .materi-card li {
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 25px;
+    }
+
+    .materi-card li:before {
+      content: "•";
+      color: #2E7D32;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .code-example {
+      background-color: #2d3436;
+      color: #f8f9fa;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+      font-family: monospace;
+      overflow-x: auto;
+    }
+
+    .visualization {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+      padding: 15px;
+      background-color: #e9ecef;
+      border-radius: 8px;
+    }
+
+    .component {
+      width: 80px;
+      height: 80px;
+      background-color: #2E7D32;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      margin: 0 10px;
+      font-weight: bold;
+      text-align: center;
+      font-size: 0.9em;
+      padding: 5px;
+    }
+
+    .component-icon {
+      font-size: 1.5em;
+      margin-bottom: 5px;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #2E7D32;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    .navigation-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+    }
+
+    .nav-button {
+      background-color: #2E7D32;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .nav-button:hover {
+      background-color: #1B5E20;
+      transform: scale(1.05);
+    }
+
+    .step-by-step {
+      background-color: #f1f8e9;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid #4CAF50;
+    }
+
+    .step {
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px dashed #c8e6c9;
+    }
+
+    .step:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .step-number {
+      display: inline-block;
+      background-color: #2E7D32;
+      color: white;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      text-align: center;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+
+    .tip-box {
+      background-color: #e8f5e8;
+      border-left: 4px solid #4CAF50;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .tip-box strong {
+      color: #1B5E20;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+      }
+      
+      nav ul {
+        margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 5px 10px;
+      }
+      
+      section {
+        padding: 20px;
+        margin: 20px 20px;
+      }
+      
+      .visualization {
+        flex-wrap: wrap;
+      }
+      
+      .component {
+        margin: 5px;
+        width: 70px;
+        height: 70px;
+        font-size: 0.8em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <header>
+    <nav>
+      <div class="logo">Operasi Dasar Komputer</div>
+      <ul>
+        <li><a href="home.html">Index</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="tugas.html" class="cta">Kerjakan Tugas</a>
+    </nav>
+  </header>
+
+  <section>
+    <div class="materi-container">
+      <div class="materi-header">
+        <h1>Materi Operasi Dasar Komputer</h1>
+        <p>Pelajari konsep dasar operasi komputer, komponen hardware dan software, serta cara mengoperasikan komputer dengan efektif</p>
+      </div>
+
+      <div class="materi-card">
+        <h2>Apa itu Operasi Dasar Komputer?</h2>
+        <p>Operasi dasar komputer merujuk pada kemampuan untuk menggunakan dan mengelola sistem komputer secara efektif, termasuk memahami komponen hardware, mengoperasikan software, mengelola file, dan melakukan troubleshooting dasar.</p>
+        
+        <p>Penguasaan operasi dasar komputer sangat penting karena:</p>
+        <ul>
+          <li>Meningkatkan produktivitas kerja dan studi</li>
+          <li>Memudahkan komunikasi digital</li>
+          <li>Membuka akses ke sumber informasi yang luas</li>
+          <li>Mengembangkan keterampilan digital yang diperlukan di era modern</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2>Komponen Dasar Komputer</h2>
+        
+        <h3><span>💻</span> Perangkat Keras (Hardware)</h3>
+        <p>Hardware adalah komponen fisik yang membentuk sistem komputer. Berikut komponen utama:</p>
+        
+        <div class="visualization">
+          <div class="component">
+            <div class="component-icon">🖥️</div>
+            <div>CPU</div>
+          </div>
+          <div class="component">
+            <div class="component-icon">🧠</div>
+            <div>RAM</div>
+          </div>
+          <div class="component">
+            <div class="component-icon">💾</div>
+            <div>Storage</div>
+          </div>
+          <div class="component">
+            <div class="component-icon">🖱️</div>
+            <div>Input</div>
+          </div>
+          <div class="component">
+            <div class="component-icon">🖨️</div>
+            <div>Output</div>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Komponen</th>
+                <th>Fungsi</th>
+                <th>Contoh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CPU (Processor)</td>
+                <td>Memproses instruksi dan melakukan perhitungan</td>
+                <td>Intel Core i5, AMD Ryzen</td>
+              </tr>
+              <tr>
+                <td>RAM (Memory)</td>
+                <td>Menyimpan data sementara yang sedang diproses</td>
+                <td>DDR4 8GB, DDR5 16GB</td>
+              </tr>
+              <tr>
+                <td>Storage</td>
+                <td>Menyimpan data secara permanen</td>
+                <td>HDD, SSD, Flash Drive</td>
+              </tr>
+              <tr>
+                <td>Motherboard</td>
+                <td>Menghubungkan semua komponen komputer</td>
+                <td>ATX, Micro-ATX</td>
+              </tr>
+              <tr>
+                <td>Input Devices</td>
+                <td>Memasukkan data ke komputer</td>
+                <td>Keyboard, Mouse, Scanner</td>
+              </tr>
+              <tr>
+                <td>Output Devices</td>
+                <td>Menampilkan hasil pemrosesan data</td>
+                <td>Monitor, Printer, Speaker</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3><span>⚙️</span> Perangkat Lunak (Software)</h3>
+        <p>Software adalah program yang menjalankan fungsi tertentu pada komputer. Terdiri dari:</p>
+        <ul>
+          <li><strong>Sistem Operasi</strong>: Windows, macOS, Linux - mengelola sumber daya hardware</li>
+          <li><strong>Aplikasi</strong>: Microsoft Office, Browser, Media Player - untuk tugas spesifik</li>
+          <li><strong>Utility Software</strong>: Antivirus, Backup Tools - untuk maintenance</li>
+        </ul>
+      </div>
+
+      <div class="materi-card">
+        <h2><span>🖥️</span> Mengoperasikan Sistem Operasi</h2>
+        
+        <h3>Dasar-Dasar Windows</h3>
+        <div class="step-by-step">
+          <div class="step">
+            <span class="step-number">1</span>
+            <strong>Menyalakan dan Mematikan Komputer</strong>
+            <p>Tekan tombol power pada CPU dan monitor. Untuk mematikan, klik Start → Power → Shutdown</p>
+          </div>
+          <div class="step">
+            <span class="step-number">2</span>
+            <strong>Menggunakan Desktop</strong>
+            <p>Desktop adalah layar utama yang berisi shortcut, taskbar, dan start menu</p>
+          </div>
+          <div class="step">
+            <span class="step-number">3</span>
+            <strong>Start Menu</strong>
+            <p>Tempat untuk mengakses semua program, settings, dan fitur Windows</p>
+          </div>
+          <div class="step">
+            <span class="step-number">4</span>
+            <strong>Taskbar</strong>
+            <p>Area di bagian bawah layar untuk mengelola aplikasi yang sedang berjalan</p>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <strong>Tip:</strong> Gunakan keyboard shortcut untuk bekerja lebih efisien. Ctrl+C (Copy), Ctrl+V (Paste), Alt+Tab (Switch aplikasi), Windows+D (Show Desktop)
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h2><span>📁</span> Manajemen File dan Folder</h2>
+        
+        <p>File adalah kumpulan data yang disimpan dengan nama tertentu. Folder adalah wadah untuk mengorganisir file.</p>
+        
+        <div class="step-by-step">
+          <div class="step">
+            <span class="step-number">1</span>
+            <strong>Membuat Folder Baru</strong>
+            <p>Klik kanan pada area kosong → New → Folder → Beri nama folder</p>
+          </div>
+          <div class="step">
+            <span class="step-number">2</span>
+            <strong>Mengelola File</strong>
+            <p>Drag and drop untuk memindahkan, Ctrl+C dan Ctrl+V untuk copy-paste</p>
+          </div>
+          <div class="step">
+            <span class="step-number">3</span>
+            <strong>Menamai Ulang</strong>
+            <p>Klik kanan file/folder → Rename → Ketik nama baru</p>
+          </div>
+          <div class="step">
+            <span class="step-number">4</span>
+            <strong>Menghapus File</strong>
+            <p>Pilih file → tekan Delete (Recycle Bin) atau Shift+Delete (permanen)</p>
+          </div>
+        </div>
+
+        <h3>Struktur Penyimpanan yang Terorganisir</h3>
+        <div class="code-example">
+          C:\
+          ├── Documents/
+          │   ├── Kerja/
+          │   ├── Studi/
+          │   └── Personal/
+          ├── Pictures/
+          ├── Downloads/
+          └── Desktop/
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h2><span>🌐</span> Internet dan Jaringan Dasar</h2>
+        
+        <h3>Koneksi Internet</h3>
+        <ul>
+          <li><strong>Wi-Fi</strong>: Koneksi nirkabel melalui router</li>
+          <li><strong>Ethernet</strong>: Koneksi kabel langsung ke router/modem</li>
+          <li><strong>Mobile Data</strong>: Koneksi melalui jaringan seluler</li>
+        </ul>
+
+        <h3>Browser dan Pencarian</h3>
+        <div class="step-by-step">
+          <div class="step">
+            <span class="step-number">1</span>
+            <strong>Membuka Browser</strong>
+            <p>Klik ikon browser (Chrome, Firefox, Edge) di desktop atau taskbar</p>
+          </div>
+          <div class="step">
+            <span class="step-number">2</span>
+            <strong>Melakukan Pencarian</strong>
+            <p>Ketik kata kunci di address bar atau search engine seperti Google</p>
+          </div>
+          <div class="step">
+            <span class="step-number">3</span>
+            <strong>Membuka Website</strong>
+            <p>Ketik alamat website (URL) di address bar dan tekan Enter</p>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <strong>Keamanan Internet:</strong> Jangan klik link mencurigakan, gunakan password yang kuat, hati-hati dengan informasi pribadi, dan install antivirus.
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h2><span>🛠️</span> Pemeliharaan dan Troubleshooting</h2>
+        
+        <h3>Pemeliharaan Rutin</h3>
+        <ul>
+          <li><strong>Update Software</strong>: Selalu update sistem operasi dan aplikasi</li>
+          <li><strong>Backup Data</strong>: Simpan salinan data penting secara berkala</li>
+          <li><strong>Pembersihan Disk</strong>: Hapus file temporary dan cache secara rutin</li>
+          <li><strong>Defragmentasi</strong>: Optimalkan HDD (tidak diperlukan untuk SSD)</li>
+        </ul>
+
+        <h3>Masalah Umum dan Solusi</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Masalah</th>
+                <th>Penyebab</th>
+                <th>Solusi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Komputer lambat</td>
+                <td>RAM penuh, terlalu banyak program berjalan</td>
+                <td>Restart komputer, tutup program tidak perlu</td>
+              </tr>
+              <tr>
+                <td>Tidak bisa connect internet</td>
+                <td>Wi-Fi mati, kabel longgar</td>
+                <td>Periksa koneksi, restart router</td>
+              </tr>
+              <tr>
+                <td>Blue Screen</td>
+                <td>Driver error, hardware masalah</td>
+                <td>Update driver, periksa hardware</td>
+              </tr>
+              <tr>
+                <td>Program tidak响应</td>
+                <td>Program crash, konflik sistem</td>
+                <td>Task Manager → End Task</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="materi-card">
+        <h2><span>🔒</span> Keamanan Dasar Komputer</h2>
+        
+        <h3>Praktik Keamanan Penting</h3>
+        <ul>
+          <li>Gunakan antivirus dan update secara berkala</li>
+          <li>Buat password yang kuat dan jangan bagikan ke orang lain</li>
+          <li>Hati-hati dengan email dan link mencurigakan (phishing)</li>
+          <li>Backup data penting secara rutin</li>
+          <li>Gunakan firewall untuk melindungi koneksi</li>
+          <li>Update sistem operasi dan aplikasi secara teratur</li>
+        </ul>
+
+        <div class="tip-box">
+          <strong>Password yang Baik:</strong> Minimal 8 karakter, kombinasi huruf besar-kecil, angka, dan simbol. Contoh: "M4ter1K0mput3r!"
+        </div>
+      </div>
+
+      <div class="navigation-buttons">
+        <a href="tujuan.html" class="nav-button">← Sebelumnya: Tujuan</a>
+        <a href="tugas.html" class="nav-button">Selanjutnya: Tugas →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Faldo Tasilima</p>
+  </footer>
+</body>
+</html>
